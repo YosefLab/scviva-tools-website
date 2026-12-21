@@ -31,6 +31,11 @@
     "remark-math": "^6.0.0",
     "sass": "^2.1.0"
   },
+  "overrides": {
+    "docusaurus-plugin-sass": {
+      "sass": "$sass"
+    }
+  },
   "browserslist": {
     "production": [
       ">0.5%",
