@@ -2,7 +2,7 @@
 slug: scviva-tools-v0-1
 title: "scviva-tools 0.1: spatial models and metabolic crosstalk in one package"
 description: "What the scviva-tools 0.1 series offers up to 0.1.4: Harreman, Tangram, scVIVA, ResolVI, DestVI, Stereoscope and gimVI, GPU neighbor graphs, and what to check when upgrading."
-date: 2026-12-29
+date: 2026-07-09
 author: Ori Kronfeld
 tags: [scviva-tools, spatial, release]
 ---
@@ -91,10 +91,6 @@ mdata.mod["sp"].obsm["tangram_ct_pred"] = model.project_cell_annotations(
 )
 ```
 
-<img alt="Seven maps of mouse cortex showing projected excitatory neuron subclasses, with upper-layer types near the outer edge and layer 6 types near the inner edge" width="100%" src={useBaseUrl('img/blog-post-scviva-tools-v0p1/tangram-scvi-tools-3.png')} />
-
-Figure 3: Excitatory neuron subclasses projected from scRNA-seq onto Visium spots of mouse cortex with constrained Tangram. L2/3 and L4 neurons map toward the outer cortex, and L6 neurons toward its inner boundary. Each panel has its own color scale.
-
 Training is not mini-batched, so memory use depends on the number of cells and spatial observations. Tangram is also an optimization method rather than a generative model, so it does not provide posterior samples.
 
 Tutorial: [spatial mapping with Tangram](https://docs.scviva-tools.org/en/stable/tutorials/tangram_scvi_tools.html).
@@ -127,7 +123,7 @@ de.g1_g2  # results for group 1 against group 2
 
 <img alt="Four spatial maps of endothelial cells in a breast cancer section, colored by expression of ESM1, KDR, SNAI1 and FOXA1" width="100%" src={useBaseUrl('img/blog-post-scviva-tools-v0p1/scviva-tutorial-10.png')} />
 
-Figure 4: Scaled expression of four genes in endothelial cells of a Xenium breast cancer section. The tutorial highlights ESM1, KDR and SNAI1 as angiogenesis genes. FOXA1 is also upregulated in the neighbors of tumor endothelial cells, and serves as an example of a gene the procedure can filter out.
+Figure 3: Scaled expression of four genes in endothelial cells of a Xenium breast cancer section. The tutorial highlights ESM1, KDR and SNAI1 as angiogenesis genes. FOXA1 is also upregulated in the neighbors of tumor endothelial cells, and serves as an example of a gene the procedure can filter out.
 
 Tutorial: [scVIVA for cells and their environment](https://docs.scviva-tools.org/en/stable/tutorials/scVIVA_tutorial.html).
 
@@ -139,7 +135,7 @@ A trained model can be updated with new data through `load_query_data`. Cell nam
 
 <img alt="Two maps of the right hemisphere of a mouse brain section: all cells labeled unknown on the left, and cell types predicted by ResolVI on the right" width="100%" src={useBaseUrl('img/blog-post-scviva-tools-v0p1/resolvi-tutorial-12.png')} />
 
-Figure 5: Label transfer with ResolVI on a Xenium mouse brain section. The model was trained on the left hemisphere and updated on the right hemisphere, whose labels were set to "unknown" (left panel). The right panel shows the predicted cell types.
+Figure 4: Label transfer with ResolVI on a Xenium mouse brain section. The model was trained on the left hemisphere and updated on the right hemisphere, whose labels were set to "unknown" (left panel). The right panel shows the predicted cell types.
 
 Tutorial: [ResolVI for noise and bias in spatial transcriptomics](https://docs.scviva-tools.org/en/stable/tutorials/resolVI_tutorial.html).
 
@@ -158,7 +154,7 @@ A Visium spot usually contains several cells. DestVI and Stereoscope both estima
 
 <img alt="Three maps of mouse lymph node sections: B cells are high at the periphery, CD8 T cells in the interior, and monocytes in a few local areas" width="100%" src={useBaseUrl('img/blog-post-scviva-tools-v0p1/destvi-tutorial-5.png')} />
 
-Figure 6: Cell-type proportions estimated by DestVI in Visium sections of mouse lymph nodes. B cells and CD8 T cells occupy distinct compartments. Values are clipped at the 99th percentile, and each panel has its own color scale.
+Figure 5: Cell-type proportions estimated by DestVI in Visium sections of mouse lymph nodes. B cells and CD8 T cells occupy distinct compartments. Values are clipped at the 99th percentile, and each panel has its own color scale.
 
 [Stereoscope](https://docs.scviva-tools.org/en/stable/user_guide/models/stereoscope.html)[^6], added in 0.1.1, estimates proportions of discrete cell types without modeling variation within them. Use `RNAStereoscope` for the reference and `SpatialStereoscope` for the spots, both from `scviva.external`.
 
@@ -174,7 +170,7 @@ Imputation quality depends on how well the reference matches the tissue. We reco
 
 <img alt="Measured and imputed Lamp5 expression side by side in mouse cortex; the imputed map recovers the broad pattern but not the sharp layers" width="100%" src={useBaseUrl('img/blog-post-scviva-tools-v0p1/gimvi-tutorial-4.png')} />
 
-Figure 7: Measured (left) and imputed (right) expression of Lamp5, a gene hidden from the spatial data during training. gimVI recovers the broad distribution, while the layers are less distinct than in the measured data.
+Figure 6: Measured (left) and imputed (right) expression of Lamp5, a gene hidden from the spatial data during training. gimVI recovers the broad distribution, while the layers are less distinct than in the measured data.
 
 Tutorial: [introduction to gimVI](https://docs.scviva-tools.org/en/stable/tutorials/gimvi_tutorial.html).
 
@@ -191,7 +187,7 @@ To install the optional dependencies for spatial input and GPU acceleration, run
 - **gimVI dispersion (0.1.2):** training with `dispersion="gene-label"` crashed. This option now works.
 - **Tangram (0.1.4):** gene mismatches are now validated in `setup_mudata`, and filtering in `get_mapper_matrix` was corrected for `constrained=True`. If you used a development version in constrained mode, recompute the mapping matrix and anything projected from it.
 
-The two 0.1.2 fixes concern runs that stopped with an error, so they do not change results from runs that completed. The changelog lists no fix that requires retraining a model.
+The two 0.1.2 fixes concern runs that stopped with an error, so they do not change results from runs that completed.
 
 ## Summary
 
